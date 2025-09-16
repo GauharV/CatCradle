@@ -1,0 +1,36 @@
+import java.util.Scanner;
+
+public class StringAnalyzer {
+    public static Scanner scanner = new Scanner(System.in);
+
+    public static String getInput(String prompt) {
+        System.out.print(prompt);
+        return scanner.nextLine();
+    }
+
+    public static int getIntInput(String prompt) {
+        System.out.print(prompt);
+        return scanner.nextInt();
+    }
+
+    public static void main(String[] args) {
+        String asksen = getInput("Enter a full sentence: ");
+        System.out.println(asksen.length() + " Is the total number of characters in the sentence");
+        System.out.println(asksen.charAt(0) + " and " + asksen.charAt(asksen.length() - 1) + " Is the first and last characters in the sentence");
+        System.out.println(asksen.trim() + " Is a sentence without spaces");
+        System.out.println(asksen.toUpperCase() + " Is a sentence with characters all in uppercase");
+        System.out.println(asksen.toLowerCase() + " Is a sentence with characters all in lowercase");
+
+        String askchar = getInput("Enter a single character: ");
+        char achar = askchar.charAt(0);
+        if (Character.isLetter(achar) == true)
+            System.out.println("This is a character: " + askchar);
+        else if (Character.isDigit(achar) == true) {
+            System.out.println("This is a number: " + askchar);
+        }
+        if (Character.isLowerCase(achar) == true) {
+            System.out.print("This character is also lowercase: " + askchar);
+        } else if (Character.isUpperCase(achar) == true)
+            System.out.print("This character is also uppercase: " + askchar);
+    }
+}
